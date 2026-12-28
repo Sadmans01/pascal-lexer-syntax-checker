@@ -36,3 +36,19 @@ end.
 
 The syntax checker covers a subset of Pascal. Some checks for quotes and control
 flow are incomplete; see [implementation notes](SOURCE_NOTES.md).
+
+## Sample token output
+
+An excerpt from the included input:
+
+```text
+program          -> RESERVED
+Demo             -> IDENTIFIER
+;                -> SEMICOLON_OP
+var              -> RESERVED
+amount           -> IDENTIFIER
+:                -> COLON_SYM
+integer          -> IDENTIFIER
+```
+
+Syntax messages follow the token listing.
