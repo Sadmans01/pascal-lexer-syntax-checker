@@ -1,38 +1,38 @@
 # Pascal Lexer and Syntax Checker
 
-Collaborative 2023 CS316 coursework by **Sadman Saquib and Arooj Manzar**.
-The Java lexer reads a Pascal-like input file, prints lexeme/token pairs, and
-passes them to an experimental syntax checker.
+A Java project that breaks Pascal-style source code into tokens and checks
+selected syntax patterns. It demonstrates lexical analysis, token mapping,
+and stack-based bracket tracking.
+
+Built for CS316 in 2023 with **Arooj Manzar**.
 
 ## Features
 
-- Case-insensitive recognition of Pascal reserved words.
-- Identifiers, numeric text, punctuation, and single-/double-character operators.
-- Basic declaration, assignment, arithmetic, bracket, and comment checks.
-- Stack-based tracking for brackets and quotes.
+- Recognizes Pascal keywords without case sensitivity.
+- Identifies names, numeric text, punctuation, and operators.
+- Prints each lexeme alongside its token type.
+- Checks basic variable declarations, assignments, arithmetic, and comments.
+- Uses stacks to track brackets and quotes.
 
 ## Build and run
 
-Requires JDK 11 or newer. Run from the repository root; input is hardcoded to
-`front.in` in the coursework implementation.
+Requires JDK 11 or newer. Run these commands from the project root:
 
 ```sh
 javac -encoding UTF-8 -d build src/Lex/Lexer.java src/Lex/SyntaxChecker.java
 java -cp build Lex.Lexer
 ```
 
-The included synthetic input demonstrates tokenization, a variable declaration,
-and an assignment. Edit `front.in` to try another input.
+The program reads `front.in`. Replace its contents to try a different input.
+The included example contains a variable declaration and assignment:
 
-## Scope and export restorations
+```pascal
+program Demo;
+var amount: integer;
+begin
+amount := 2;
+end.
+```
 
-This is an experimental checker for selected patterns, not a complete Pascal
-parser or compiler. Some token categories used by the checker do not match
-those emitted by the lexer, so even valid Pascal may receive invalid-statement
-messages. Quotes, conditions, and control flow need further work; there is no
-AST, code generation, or execution.
-
-Small export fixes prevent a trailing-whitespace EOF loop, compare the EOF
-token by value, advance past a closing comment token, and guard a few index
-bounds. The original grammar design and coauthor attribution are preserved.
-The student identifier was omitted. See [source notes](SOURCE_NOTES.md).
+The syntax checker covers a subset of Pascal. Some checks for quotes and control
+flow are incomplete; see [implementation notes](SOURCE_NOTES.md).

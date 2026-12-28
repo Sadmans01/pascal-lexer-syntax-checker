@@ -1,11 +1,11 @@
-# Source notes
+# Implementation notes
 
-CS316 Pascal Project Part 2. The source credits Sadman Saquib and teammate Arooj Manzar. Their credit is preserved; this is collaborative coursework, not a claim of sole authorship.
+Developed by Sadman Saquib and Arooj Manzar for CS316 Pascal Project Part 2.
 
-The source dates to 2023. This repository was assembled from local coursework
-files in 2026. The initial Git commit records the export date, not the original
-development date. Student identifiers, compiled files, duplicate revisions,
-reports, and machine-specific output were omitted.
+The lexer and syntax checker use separate token rules. Some categories used by
+the checker do not match the lexer's output, particularly for quotes and control
+flow, so valid Pascal statements can still receive an invalid-statement message.
 
-Repository organization, README instructions, and synthetic examples were added
-during the export. Any small source restorations are listed in the README.
+Maintenance fixes address EOF handling, string-value comparison, comment
+termination, and several index bounds. The project currently produces tokens
+and syntax messages; it does not generate or execute code.
