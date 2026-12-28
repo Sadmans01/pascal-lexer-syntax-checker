@@ -1,0 +1,6 @@
+program Demo;
+(* a sample comment *)
+var amount: integer;
+begin
+amount := 2;
+end.
